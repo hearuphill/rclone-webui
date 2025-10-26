@@ -1,4 +1,4 @@
-@import '@fontsource/inter/variable.css';
+@import '@fontsource/inter/index.css';
 @layer theme, base, mui, components, utilities;
 @import 'tailwindcss';
 

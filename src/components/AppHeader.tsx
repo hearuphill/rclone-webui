@@ -21,9 +21,16 @@ import {
   ListItemText,
 } from '@mui/material';
 import Link from 'next/link';
-import { useState } from 'react';
+import type { Route } from 'next';
+import { type ElementType, useState } from 'react';
 
-const menuItems = [
+type MenuItem = {
+  label: string;
+  href: Route;
+  icon: ElementType;
+};
+
+const menuItems: MenuItem[] = [
   { label: 'Dashboard', href: '/', icon: DashboardIcon },
   { label: 'Connections', href: '/connections', icon: CloudIcon },
   { label: 'Settings', href: '/settings', icon: SettingsIcon },
@@ -44,12 +51,14 @@ export function AppHeader() {
       <List>
         {menuItems.map((item) => (
           <ListItem key={item.label} disablePadding>
-            <ListItemButton component={Link} href={item.href} sx={{ textAlign: 'center' }}>
-              <ListItemIcon>
-                <item.icon />
-              </ListItemIcon>
-              <ListItemText primary={item.label} />
-            </ListItemButton>
+            <Link href={item.href} passHref legacyBehavior>
+              <ListItemButton sx={{ textAlign: 'center' }}>
+                <ListItemIcon>
+                  <item.icon />
+                </ListItemIcon>
+                <ListItemText primary={item.label} />
+              </ListItemButton>
+            </Link>
           </ListItem>
         ))}
       </List>
@@ -125,15 +134,14 @@ export function AppHeader() {
               sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, ml: 4 }}
             >
               {menuItems.map((item) => (
-                <Button
-                  key={item.label}
-                  component={Link}
-                  href={item.href}
-                  startIcon={<item.icon />}
-                  sx={{ color: 'inherit' }}
-                >
-                  {item.label}
-                </Button>
+                <Link key={item.label} href={item.href} passHref legacyBehavior>
+                  <Button
+                    startIcon={<item.icon />}
+                    sx={{ color: 'inherit' }}
+                  >
+                    {item.label}
+                  </Button>
+                </Link>
               ))}
             </Stack>
           </Toolbar>
