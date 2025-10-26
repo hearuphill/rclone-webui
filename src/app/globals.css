@@ -1,0 +1,16 @@
+@import '@fontsource/inter/index.css';
+@layer theme, base, mui, components, utilities;
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'InterVariable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
